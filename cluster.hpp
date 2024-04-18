@@ -1,0 +1,415 @@
+#ifndef CLUSTER_HPP
+#define CLUSTER_HPP
+
+#include "cluster_unit.hpp"
+
+namespace dt0
+{
+	template <typename... Us>
+	class cluster final : public cluster_unit<Us>...
+	{
+	public:
+		using size_type = std::size_t;
+
+		const size_type cluster_units = sizeof...(Us);
+
+		_CONSTEXPR20 cluster() noexcept : cluster_unit<Us>()... {}
+
+		_CONSTEXPR20 cluster(const size_type initial_size, const size_type maximum_size) : cluster_unit<Us>(initial_size, maximum_size)... {}
+
+		template <typename value_type>
+		void assign(std::initializer_list<value_type> other)
+		{
+			try
+			{
+				cluster_unit<value_type>::operator= (std::move(other));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void assign(const cluster_unit<value_type>& other)
+		{
+			try
+			{
+				cluster_unit<value_type>::operator= (other);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void assign(cluster_unit<value_type>&& other) noexcept(false)
+		{
+			try
+			{
+				cluster_unit<value_type>::operator= (std::move(other));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type, typename range_type>
+		void assign(range_type other)
+		{
+			try
+			{
+				cluster_unit<value_type>::operator= (other);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void push_front(const value_type& val)
+		{
+			try
+			{
+				cluster_unit<value_type>::push_front(val);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void push_front(value_type&& val)
+		{
+			try
+			{
+				cluster_unit<value_type>::push_front(std::move(val));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void push_back(const value_type& val)
+		{
+			try
+			{
+				cluster_unit<value_type>::push_back(val);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void push_back(value_type&& val)
+		{
+			try
+			{
+				cluster_unit<value_type>::push_back(std::move(val));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, const value_type& val)
+		{
+			try
+			{
+				cluster_unit<value_type>::insert(left, right, val);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, value_type&& val)
+		{
+			try
+			{
+				cluster_unit<value_type>::insert(left, right, std::move(val));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type, typename... Args>
+		void emplace_front(Args&&... constructor_args)
+		{
+			try
+			{
+				cluster_unit<value_type>::emplace_front(std::forward<Args>(constructor_args)...);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type, typename... Args>
+		void emplace_back(Args&&... constructor_args)
+		{
+			try
+			{
+				cluster_unit<value_type>::emplace_back(std::forward<Args>(constructor_args)...);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type, typename... Args>
+		void emplace(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, Args&&... constructor_args)
+		{
+			try
+			{
+				cluster_unit<value_type>::emplace(left, right, std::forward<Args>(constructor_args)...);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void prepend_range(std::initializer_list<value_type>&& range)
+		{
+			try
+			{
+				cluster_unit<value_type>::prepend_range(std::move(range));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type, typename range_type>
+		void prepend_range(range_type range)
+		{
+			try
+			{
+				if (std::is_lvalue_reference_v<range_type>)
+					cluster_unit<value_type>::prepend_range(range);
+
+				else cluster_unit<value_type>::prepend_range(std::move(range));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void append_range(std::initializer_list<value_type>&& range)
+		{
+			try
+			{
+				cluster_unit<value_type>::append_range(std::move(range));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type, typename range_type>
+		void append_range(range_type range)
+		{
+			try
+			{
+				if (std::is_lvalue_reference_v<range_type>)
+					cluster_unit<value_type>::append_range(range);
+
+				else cluster_unit<value_type>::append_range(std::move(range));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void pop_front()
+		{
+			try
+			{
+				cluster_unit<value_type>::pop_front();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void pop_back()
+		{
+			try
+			{
+				cluster_unit<value_type>::pop_back();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void erase(typename cluster_unit<value_type>::iterator pos)
+		{
+			try
+			{
+				cluster_unit<value_type>::erase(pos);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void clear()
+		{
+			try
+			{
+				cluster_unit<value_type>::clear();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		_NODISCARD typename cluster_unit<value_type>::iterator find(const value_type val) const
+		{
+			try
+			{
+				return cluster_unit<value_type>::find(val);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		_NODISCARD typename cluster_unit<value_type>::iterator begin() const
+		{
+			return cluster_unit<value_type>::begin();
+		}
+
+		template <typename value_type>
+		_NODISCARD typename cluster_unit<value_type>::iterator end() const
+		{
+			return cluster_unit<value_type>::end();
+		}
+
+		template <typename value_type>
+		_NODISCARD typename cluster_unit<value_type>::iterator rbegin() const
+		{
+			return cluster_unit<value_type>::rbegin();
+		}
+
+		template <typename value_type>
+		_NODISCARD typename cluster_unit<value_type>::iterator rend() const
+		{
+			return cluster_unit<value_type>::rend();
+		}
+
+		template <typename value_type>
+		_NODISCARD const size_type size() const
+		{
+			return cluster_unit<value_type>::size();
+		}
+
+		template <typename value_type>
+		_NODISCARD const size_type capacity() const
+		{
+			return cluster_unit<value_type>::capacity();
+		}
+
+		template <typename value_type>
+		_NODISCARD const value_type& front() const
+		{
+			return cluster_unit<value_type>::front();
+		}
+
+		template <typename value_type>
+		_NODISCARD const value_type& back() const
+		{
+			return cluster_unit<value_type>::back();
+		}
+
+		template <typename value_type>
+		_NODISCARD value_type& front()
+		{
+			return cluster_unit<value_type>::front();
+		}
+
+		template <typename value_type>
+		_NODISCARD value_type& back()
+		{
+			return cluster_unit<value_type>::back();
+		}
+
+
+		template <typename value_type>
+		_NODISCARD bool empty() const
+		{
+			return cluster_unit<value_type>::empty();
+		}
+
+		template <typename value_type>
+		void shrink_to_fit()
+		{
+			cluster_unit<value_type>::shrink_to_fit();
+		}
+
+		template <typename value_type>
+		void resize(const size_type new_size)
+		{
+			cluster_unit<value_type>::resize(new_size);
+		}
+	};
+}
+
+#endif /* CLUSTER_HPP */
