@@ -409,6 +409,12 @@ namespace dt0
 		{
 			cluster_unit<value_type>::resize(new_size);
 		}
+
+		template <typename value_type>
+		_NODISCARD typename cluster_unit<value_type>::allocator_type get_allocator() const
+		{
+			return cluster_unit<value_type>::get_allocator();
+		}
 	};
 }
 
