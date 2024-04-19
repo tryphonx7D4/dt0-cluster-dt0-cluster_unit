@@ -3026,6 +3026,78 @@ namespace dt0
 			}
 		}
 
+		void _absorb(cluster_unit& _unit, bool _at_front) noexcept(false)
+		{
+			try
+			{
+				_unit.shrink_to_fit();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+
+			if (_at_front == true)
+			{
+				_core._front_module->_antecessor = _unit._core._back_module;
+				_unit._core._back_module->_successor = _core._front_module;
+
+				_core._front = _unit._core._front;
+				_core._front_module = _unit._core._front_module;
+			}
+
+			else
+			{
+				_core._back_module->_successor = _unit._core._front_module;
+				_unit._core._front_module->_antecessor = _core._back_module;
+
+				_core._back = _unit._core._back;
+				_core._back_module = _unit._core._back_module;
+			}
+
+			_unit._core._front_module = nullptr;
+			_unit._core._back_module = nullptr;
+			_unit._core._front = nullptr;
+			_unit._core._back = nullptr;
+		}
+
+		void _absorb(cluster_unit&& _unit, bool _at_front) noexcept(false)
+		{
+			try
+			{
+				_unit.shrink_to_fit();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+
+			if (_at_front == true)
+			{
+				_core._front_module->_antecessor = _unit._core._back_module;
+				_unit._core._back_module->_successor = _core._front_module;
+
+				_core._front = _unit._core._front;
+				_core._front_module = _unit._core._front_module;
+			}
+
+			else
+			{
+				_core._back_module->_successor = _unit._core._front_module;
+				_unit._core._front_module->_antecessor = _core._back_module;
+
+				_core._back = _unit._core._back;
+				_core._back_module = _unit._core._back_module;
+			}
+
+			_unit._core._front_module = nullptr;
+			_unit._core._back_module = nullptr;
+			_unit._core._front = nullptr;
+			_unit._core._back = nullptr;
+		}
+
 	public:
 		void push_front(const_lvalue_reference val)
 		{
@@ -3528,6 +3600,60 @@ namespace dt0
 		_NODISCARD allocator_type get_allocator() const
 		{
 			return allocator_type();
+		}
+
+		void absorb_front(cluster_unit& other)
+		{
+			try
+			{
+				this->_absorb(other, true);
+				other.~cluster_unit();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		void absorb_front(cluster_unit&& other) noexcept(false)
+		{
+			try
+			{
+				this->_absorb(std::move(other), true);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		void absorb_back(cluster_unit& other)
+		{
+			try
+			{
+				this->_absorb(other, false);
+				other.~cluster_unit();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		void absorb_back(cluster_unit&& other) noexcept(false)
+		{
+			try
+			{
+				this->_absorb(std::move(other), false);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
 		}
 
 	private:
