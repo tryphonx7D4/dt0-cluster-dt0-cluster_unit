@@ -415,6 +415,62 @@ namespace dt0
 		{
 			return cluster_unit<value_type>::get_allocator();
 		}
+
+		template <typename value_type>
+		void absorb_front(cluster_unit<value_type>& other)
+		{
+			try
+			{
+				cluster_unit<value_type>::absorb_front(other);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void absorb_front(cluster_unit<value_type>&& other) noexcept(false)
+		{
+			try
+			{
+				cluster_unit<value_type>::absorb_front(std::move(other));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void absorb_back(cluster_unit<value_type>& other)
+		{
+			try
+			{
+				cluster_unit<value_type>::absorb_back(other);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		template <typename value_type>
+		void absorb_back(cluster_unit<value_type>&& other) noexcept(false)
+		{
+			try
+			{
+				cluster_unit<value_type>::absorb_back(std::move(other));
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
 	};
 }
 
