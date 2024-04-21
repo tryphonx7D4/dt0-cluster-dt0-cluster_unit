@@ -738,7 +738,7 @@ namespace dt0
 		template <typename range_type>
 		const cluster_unit& operator= (range_type other)
 		{
-			if (this == __builtin_addressof(other))
+			if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(__builtin_addressof(other)))
 				return *this;
 
 			if (!this->empty())
