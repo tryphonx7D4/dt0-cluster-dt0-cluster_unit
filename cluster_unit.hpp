@@ -16,7 +16,7 @@ namespace dt0
 {
 	/* Inheritance pair */
 	template <typename F, typename S, bool conditions = ((std::is_class_v<F>&& std::is_class_v<S>) &&
-		!(std::is_final_v<F>&& std::is_final_v<S>))>
+														!(std::is_final_v<F>&& std::is_final_v<S>))>
 	class inheritance_pair final : public F, public S
 	{
 	public:
@@ -606,7 +606,7 @@ namespace dt0
 		template <typename range_type>
 		_CONSTEXPR20 cluster_unit(range_type other)
 		{
-			if (this == __builtin_addressof(other))
+			if (reinterpret_cast<generic_pointer>(this) == reinterpret_cast<generic_pointer>(__builtin_addressof(other)))
 			{
 				throw cluster_error(std::string("cluster_unit<") + std::string(typeid(value_type).name()) +
 					std::string(">: Self-assignment not allowed"));
@@ -627,6 +627,39 @@ namespace dt0
 				try
 				{
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
+				}
+
+				catch (cluster_error _error)
+				{
+					throw;
+				}
+			}
+		}
+
+		/* Assign cluster unit using cluster unit iterators (written specifcally for the cluster get function) */
+		cluster_unit(iterator beginning, iterator post_end)
+		{
+			if ((this->begin() == beginning) && (this->end() == post_end))
+			{
+				throw cluster_error(std::string("cluster_unit<") + std::string(typeid(value_type).name()) +
+					std::string(">: Self-assignment not allowed!"));
+			}
+
+			try
+			{
+				_core.set_heap();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+
+			for (iterator _iterator = beginning; _iterator != post_end; ++_iterator)
+			{
+				try
+				{
+					this->_write_to_back<const_lvalue_reference>(*_iterator);
 				}
 
 				catch (cluster_error _error)
@@ -738,7 +771,7 @@ namespace dt0
 		template <typename range_type>
 		const cluster_unit& operator= (range_type other)
 		{
-			if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(__builtin_addressof(other)))
+			if (reinterpret_cast<generic_pointer>(this) == reinterpret_cast<generic_pointer>(__builtin_addressof(other)))
 				return *this;
 
 			if (!this->empty())
