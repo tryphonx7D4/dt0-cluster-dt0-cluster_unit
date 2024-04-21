@@ -17,6 +17,15 @@ namespace dt0
 
 		_CONSTEXPR20 cluster(const size_type initial_size, const size_type maximum_size) : cluster_unit<Us>(initial_size, maximum_size)... {}
 
+		_CONSTEXPR20 cluster(const cluster_unit<Us>&... units) : cluster_unit<Us>(units)...{}
+
+		_CONSTEXPR20 cluster(cluster_unit<Us>&&... units) : cluster_unit<Us>(std::move(units))...{}
+
+		_CONSTEXPR20 cluster(std::initializer_list<Us>&&... init_lists) : cluster_unit<Us>(std::move(init_lists))...{}
+
+		template <typename... range_type>
+		_CONSTEXPR20 cluster(range_type&&... ranges) : cluster_unit<Us>(std::move(ranges))... {}
+
 		template <typename value_type>
 		void assign(std::initializer_list<value_type> other)
 		{
@@ -470,6 +479,12 @@ namespace dt0
 			{
 				throw;
 			}
+		}
+
+		template <typename value_type>
+		_NODISCARD cluster_unit<value_type> get() const
+		{
+			return cluster_unit<value_type>(this->begin<value_type>(), this->end<value_type>());
 		}
 	};
 }
