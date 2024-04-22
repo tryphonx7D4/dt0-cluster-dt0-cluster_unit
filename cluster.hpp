@@ -15,7 +15,9 @@ namespace dt0
 
 		___constexpr20___ cluster() noexcept : cluster_unit<Us>()... {}
 
+	#ifdef _WIN64
 		___constexpr20___ cluster(const size_type initial_size, const size_type maximum_size) : cluster_unit<Us>(initial_size, maximum_size)... {}
+	#endif
 
 		___constexpr20___ cluster(const cluster_unit<Us>&... units) : cluster_unit<Us>(units)...{}
 
