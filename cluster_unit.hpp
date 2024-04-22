@@ -1,9 +1,13 @@
 #ifndef CLUSTER_UNIT_HPP
 #define CLUSTER_UNIT_HPP
 
+#ifdef _WIN64
 #include <Windows.h>
-#include <yvals_core.h>
 #include <vcruntime_exception.h>
+#else
+#include <stdexcept>
+#endif
+
 #include <new>
 #include <utility>
 #include <type_traits>
@@ -11,6 +15,38 @@
 #include <string>
 #include <cstddef>
 #include <initializer_list>
+
+#ifndef ___constexpr20___
+	#ifdef _WIN64
+		#if _MSVC_LANG > 201703L
+			#define ___constexpr20___ constexpr
+		#else
+			#define ___constexpr20___
+		#endif
+	#else
+		#if __cplusplus > 201703L
+			#define ___constexpr20___ constexpr
+		#else
+			#define ___constexpr20___
+		#endif
+	#endif
+#endif
+
+#ifndef ___nodiscard___
+	#ifdef _WIN64
+		#if _MSVC_LANG > 201402L
+			#define ___nodiscard___ [[nodiscard]]
+		#else
+			#define ___nodiscard___
+		#endif
+	#else
+		#if __cplusplus > 201402L
+			#define ___nodiscard___ [[nodiscard]]
+		#else
+			#define ___nodiscard___
+		#endif
+	#endif
+#endif
 
 namespace dt0
 {
@@ -84,14 +120,16 @@ namespace dt0
 		using size_type = std::size_t;
 
 	private:
+	#ifdef _WIN64
 		/* Core heap */
 		generic_pointer _heap = nullptr;
-
+	#endif
 	public:
-		_CONSTEXPR20 cluster_unit_allocator() noexcept = default;
+		___constexpr20___ cluster_unit_allocator() noexcept = default;
 
 		~cluster_unit_allocator() noexcept = default;
 
+	#ifdef _WIN64
 		void set_heap()
 		{
 			_heap = GetProcessHeap();
@@ -157,9 +195,11 @@ namespace dt0
 				_heap = nullptr;
 			}
 		}
+	#endif
 
-		_NODISCARD module_pointer new_module(const size_type array_size, module_pointer const previous, module_pointer const next)
+		___nodiscard___ module_pointer new_module(const size_type array_size, module_pointer const previous, module_pointer const next)
 		{
+		#ifdef _WIN64
 			if (_heap != nullptr)
 			{
 				byte_pointer _new_chunk = reinterpret_cast<byte_pointer>(HeapAlloc(_heap, 0, (sizeof(module_type) + (array_size * sizeof(value_type)))));
@@ -184,10 +224,33 @@ namespace dt0
 				throw cluster_error(std::string("cluster_unit_allocator<") + std::string(typeid(value_type).name()) +
 					std::string(">->\nnew_module(const size_type, module_pointer const, module_pointer const):\nHeap pointer is null!"));
 			}
+
+		#else
+			try
+			{
+				byte_pointer _new_chunk = reinterpret_cast<byte_pointer>(::operator new((sizeof(module_type) + (array_size * sizeof(value_type)))));
+			}
+
+			catch (std::exception _error)
+			{
+				throw cluster_error(std::string("cluster_unit_allocator<") + std::string(typeid(value_type).name()) +
+					std::string(">\nnew_module(const size_type, module_pointer const, module_pointer const)->\n::operator new(size_type): ") + 
+					std::string(_error.what()));
+			}
+
+			module_pointer _output = reinterpret_cast<module_pointer>(_new_chunk);
+
+			::new(_output) module_type(reinterpret_cast<value_pointer>((_new_chunk + sizeof(module_type))),
+				reinterpret_cast<value_pointer>((_new_chunk + (sizeof(module_type) + (array_size * sizeof(value_type))))),
+				previous, next);
+
+			return _output;
+		#endif
 		}
 
 		void free_module(module_pointer current)
 		{
+		#ifdef _WIN64
 			if (_heap != nullptr)
 			{
 				current->~cluster_heap_module();
@@ -206,15 +269,30 @@ namespace dt0
 				throw cluster_error(std::string("cluster_unit_allocator<") + std::string(typeid(value_type).name()) +
 					std::string(">->free_module(module_pointer):\nHeap pointer is null!"));
 			}
+
+		#else
+			try
+			{
+				::operator delete(reinterpret_cast<generic_pointer>(current), ((static_cast<size_type>(_current->_end - _current->_begin) * sizeof(value_type)) + sizeof(module_type)))
+			}
+
+			catch (std::exception _error)
+			{
+				throw cluster_error(std::string("cluster_unit_allocator<") + std::string(typeid(value_type).name()) +
+					std::string(">->free_module(module_pointer)->\n::operator delete(void*, size_type): ") + std::string(_error.what()));
+			}
+		#endif
 		}
 
-		_NODISCARD bool heap_pointer_null() const
+	#ifdef _WIN64
+		___nodiscard___ bool heap_pointer_null() const
 		{
 			if (_heap == nullptr)
 				return true;
 
 			return false;
 		}
+	#endif
 	};
 
 	template <typename U, typename M>
@@ -268,42 +346,42 @@ namespace dt0
 
 		~cluster_unit_iterator() noexcept = default;
 
-		_NODISCARD module_pointer const current_module() const
+		___nodiscard___ module_pointer const current_module() const
 		{
 			return _core._modules_iterator;
 		}
 
-		_NODISCARD value_pointer const current_value() const
+		___nodiscard___ value_pointer const current_value() const
 		{
 			return _core._values_iterator;
 		}
 
-		_NODISCARD module_pointer const previous_module() const
+		___nodiscard___ module_pointer const previous_module() const
 		{
 			return _core._modules_iterator->_antecessor;
 		}
 
-		_NODISCARD module_pointer const next_module() const
+		___nodiscard___ module_pointer const next_module() const
 		{
 			return _core._modules_iterator->_successor;
 		}
 
-		_NODISCARD value_pointer const array_begin() const
+		___nodiscard___ value_pointer const array_begin() const
 		{
 			return _core._modules_iterator->_begin;
 		}
 
-		_NODISCARD value_pointer const array_end() const
+		___nodiscard___ value_pointer const array_end() const
 		{
 			return _core._modules_iterator->_end;
 		}
 
-		_NODISCARD value_pointer const array_rbegin() const
+		___nodiscard___ value_pointer const array_rbegin() const
 		{
 			return (_core._modules_iterator->_end - 1);
 		}
 
-		_NODISCARD value_pointer const array_rend() const
+		___nodiscard___ value_pointer const array_rend() const
 		{
 			return (_core._modules_iterator->_begin - 1);
 		}
@@ -413,7 +491,7 @@ namespace dt0
 			return *this;
 		}
 
-		_NODISCARD bool operator!= (const cluster_unit_iterator& other) const
+		___nodiscard___ bool operator!= (const cluster_unit_iterator& other) const
 		{
 			if (_core._values_iterator != other.current_value())
 				return true;
@@ -421,7 +499,7 @@ namespace dt0
 			return false;
 		}
 
-		_NODISCARD bool operator== (const cluster_unit_iterator& other) const
+		___nodiscard___ bool operator== (const cluster_unit_iterator& other) const
 		{
 			if (_core._values_iterator == other.current_value())
 				return true;
@@ -451,8 +529,9 @@ namespace dt0
 
 	public:
 		/* Default constructor */
-		_CONSTEXPR20 cluster_unit() noexcept(false)
+		___constexpr20___ cluster_unit() noexcept(false)
 		{
+		#ifdef _WIN64
 			try
 			{
 				_core.set_heap();
@@ -461,12 +540,14 @@ namespace dt0
 			catch (cluster_error _error)
 			{
 				throw;
-			}
+			}		
+		#endif
 		}
 
 		/* Create private heap with specified sizes in bytes, uses HeapCreate(DWORD, SIZE_T, SIZE_T) internally */
-		_CONSTEXPR20 cluster_unit(const size_type initial_size, const size_type maximum_size)
+		___constexpr20___ cluster_unit(const size_type initial_size, const size_type maximum_size)
 		{
+		#ifdef _WIN64
 			try
 			{
 				_core.set_heap(initial_size, maximum_size);
@@ -476,11 +557,13 @@ namespace dt0
 			{
 				throw;
 			}
+		#endif
 		}
 
 		/* Initializer list assignment constructor */
-		_CONSTEXPR20 cluster_unit(std::initializer_list<value_type> initializer_array)
+		___constexpr20___ cluster_unit(std::initializer_list<value_type> initializer_array)
 		{
+		#ifdef _WIN64
 			try
 			{
 				_core.set_heap();
@@ -490,6 +573,7 @@ namespace dt0
 			{
 				throw;
 			}
+		#endif
 
 			for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
 			{
@@ -521,6 +605,7 @@ namespace dt0
 				}
 			}
 
+		#ifdef _WIN64
 			if (_core.heap_pointer_null())
 			{
 				try
@@ -533,6 +618,7 @@ namespace dt0
 					throw;
 				}
 			}
+		#endif
 
 			for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
 			{
@@ -551,7 +637,7 @@ namespace dt0
 		}
 
 		/* Copy assignment */
-		_CONSTEXPR20 cluster_unit(const cluster_unit& other)
+		___constexpr20___ cluster_unit(const cluster_unit& other)
 		{
 			if (this == __builtin_addressof(other))
 			{
@@ -559,6 +645,7 @@ namespace dt0
 					std::string(">: Self-assignment not allowed"));
 			}
 
+		#ifdef _WIN64
 			try
 			{
 				_core.set_heap();
@@ -568,6 +655,7 @@ namespace dt0
 			{
 				throw;
 			}
+		#endif
 
 			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
@@ -584,7 +672,7 @@ namespace dt0
 		}
 
 		/* Move constructor */
-		_CONSTEXPR20 cluster_unit(cluster_unit&& other) noexcept(false)
+		___constexpr20___ cluster_unit(cluster_unit&& other) noexcept(false)
 		{
 			if (this == __builtin_addressof(other))
 			{
@@ -592,6 +680,7 @@ namespace dt0
 					std::string(">: Self-assignment not allowed"));
 			}
 
+		#ifdef _WIN64
 			try
 			{
 				_core.set_heap();
@@ -601,6 +690,7 @@ namespace dt0
 			{
 				throw;
 			}
+		#endif
 
 			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
@@ -620,7 +710,7 @@ namespace dt0
 
 		/* Range assignment constructor */
 		template <typename range_type>
-		_CONSTEXPR20 cluster_unit(range_type other)
+		___constexpr20___ cluster_unit(range_type other)
 		{
 			if (reinterpret_cast<generic_pointer>(this) == reinterpret_cast<generic_pointer>(__builtin_addressof(other)))
 			{
@@ -628,6 +718,7 @@ namespace dt0
 					std::string(">: Self-assignment not allowed"));
 			}
 
+		#ifdef _WIN64
 			try
 			{
 				_core.set_heap();
@@ -637,6 +728,7 @@ namespace dt0
 			{
 				throw;
 			}
+		#endif
 
 			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
@@ -653,7 +745,7 @@ namespace dt0
 		}
 
 		/* Assign cluster unit using cluster unit iterators (written specifcally for the cluster get function) */
-		cluster_unit(iterator beginning, iterator post_end)
+		___constexpr20___ cluster_unit(iterator beginning, iterator post_end)
 		{
 			if ((this->begin() == beginning) && (this->end() == post_end))
 			{
@@ -661,6 +753,7 @@ namespace dt0
 					std::string(">: Self-assignment not allowed!"));
 			}
 
+		#ifdef _WIN64
 			try
 			{
 				_core.set_heap();
@@ -670,6 +763,7 @@ namespace dt0
 			{
 				throw;
 			}
+		#endif
 
 			for (iterator _iterator = beginning; _iterator != post_end; ++_iterator)
 			{
@@ -704,6 +798,7 @@ namespace dt0
 				}
 			}
 
+		#ifdef _WIN64
 			if (_core.heap_pointer_null())
 			{
 				try
@@ -716,6 +811,7 @@ namespace dt0
 					throw;
 				}
 			}
+		#endif
 
 			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
@@ -752,6 +848,7 @@ namespace dt0
 				}
 			}
 
+		#ifdef _WIN64
 			if (_core.heap_pointer_null())
 			{
 				try
@@ -764,6 +861,7 @@ namespace dt0
 					throw;
 				}
 			}
+		#endif
 
 			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
@@ -803,6 +901,7 @@ namespace dt0
 				}
 			}
 
+		#ifdef _WIN64
 			if (_core.heap_pointer_null())
 			{
 				try
@@ -815,6 +914,7 @@ namespace dt0
 					throw;
 				}
 			}
+		#endif
 
 			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
@@ -1290,6 +1390,7 @@ namespace dt0
 				_core._front_module = nullptr;
 				_core._back_module = nullptr;
 
+			#ifdef _WIN64
 				try
 				{
 					_core.free_heap();
@@ -1299,6 +1400,7 @@ namespace dt0
 				{
 					throw;
 				}
+			#endif
 			}
 		}
 
@@ -3441,7 +3543,7 @@ namespace dt0
 			}
 		}
 
-		_NODISCARD iterator find(const value_type val) const
+		___nodiscard___ iterator find(const value_type val) const
 		{
 			bool _found = false;
 
@@ -3467,27 +3569,27 @@ namespace dt0
 			else return _iterator;
 		}
 
-		_NODISCARD iterator begin() const
+		___nodiscard___ iterator begin() const
 		{
 			return iterator(_core._front_module, _core._front);
 		}
 
-		_NODISCARD iterator end() const
+		___nodiscard___ iterator end() const
 		{
 			return iterator(_core._back_module, (_core._back + 1));
 		}
 
-		_NODISCARD iterator rbegin() const
+		___nodiscard___ iterator rbegin() const
 		{
 			return iterator(_core._back_module, _core._back);
 		}
 
-		_NODISCARD iterator rend() const
+		___nodiscard___ iterator rend() const
 		{
 			return iterator(_core._front_module, (_core._front - 1));
 		}
 
-		_NODISCARD const size_type size() const
+		___nodiscard___ const size_type size() const
 		{
 			size_type _counter = 0;
 
@@ -3536,7 +3638,7 @@ namespace dt0
 			return _size;
 		}
 
-		_NODISCARD const size_type capacity() const
+		___nodiscard___ const size_type capacity() const
 		{
 			size_type _counter = 0;
 
@@ -3563,27 +3665,27 @@ namespace dt0
 			return _capacity;
 		}
 
-		_NODISCARD const_lvalue_reference front() const
+		___nodiscard___ const_lvalue_reference front() const
 		{
 			return *_core._front;
 		}
 
-		_NODISCARD const_lvalue_reference back() const
+		___nodiscard___ const_lvalue_reference back() const
 		{
 			return *_core._back;
 		}
 
-		_NODISCARD lvalue_reference front()
+		___nodiscard___ lvalue_reference front()
 		{
 			return *_core._front;
 		}
 
-		_NODISCARD lvalue_reference back()
+		___nodiscard___ lvalue_reference back()
 		{
 			return *_core._back;
 		}
 
-		_NODISCARD bool empty() const
+		___nodiscard___ bool empty() const
 		{
 			if ((_core._front == nullptr) && (_core._back == nullptr))
 				return true;
@@ -3620,7 +3722,7 @@ namespace dt0
 			}
 		}
 
-		_NODISCARD allocator_type get_allocator() const
+		___nodiscard___ allocator_type get_allocator() const
 		{
 			return allocator_type();
 		}
