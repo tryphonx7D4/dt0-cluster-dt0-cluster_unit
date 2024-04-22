@@ -13,18 +13,18 @@ namespace dt0
 
 		const size_type cluster_units = sizeof...(Us);
 
-		_CONSTEXPR20 cluster() noexcept : cluster_unit<Us>()... {}
+		___constexpr20___ cluster() noexcept : cluster_unit<Us>()... {}
 
-		_CONSTEXPR20 cluster(const size_type initial_size, const size_type maximum_size) : cluster_unit<Us>(initial_size, maximum_size)... {}
+		___constexpr20___ cluster(const size_type initial_size, const size_type maximum_size) : cluster_unit<Us>(initial_size, maximum_size)... {}
 
-		_CONSTEXPR20 cluster(const cluster_unit<Us>&... units) : cluster_unit<Us>(units)...{}
+		___constexpr20___ cluster(const cluster_unit<Us>&... units) : cluster_unit<Us>(units)...{}
 
-		_CONSTEXPR20 cluster(cluster_unit<Us>&&... units) : cluster_unit<Us>(std::move(units))...{}
+		___constexpr20___ cluster(cluster_unit<Us>&&... units) : cluster_unit<Us>(std::move(units))...{}
 
-		_CONSTEXPR20 cluster(std::initializer_list<Us>&&... init_lists) : cluster_unit<Us>(std::move(init_lists))...{}
+		___constexpr20___ cluster(std::initializer_list<Us>&&... init_lists) : cluster_unit<Us>(std::move(init_lists))...{}
 
 		template <typename... range_type>
-		_CONSTEXPR20 cluster(range_type&&... ranges) : cluster_unit<Us>(std::move(ranges))... {}
+		___constexpr20___ cluster(range_type&&... ranges) : cluster_unit<Us>(std::move(ranges))... {}
 
 		template <typename value_type>
 		void assign(std::initializer_list<value_type> other)
@@ -327,7 +327,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		_NODISCARD typename cluster_unit<value_type>::iterator find(const value_type val) const
+		___nodiscard___ typename cluster_unit<value_type>::iterator find(const value_type val) const
 		{
 			try
 			{
@@ -341,68 +341,67 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		_NODISCARD typename cluster_unit<value_type>::iterator begin() const
+		___nodiscard___ typename cluster_unit<value_type>::iterator begin() const
 		{
 			return cluster_unit<value_type>::begin();
 		}
 
 		template <typename value_type>
-		_NODISCARD typename cluster_unit<value_type>::iterator end() const
+		___nodiscard___ typename cluster_unit<value_type>::iterator end() const
 		{
 			return cluster_unit<value_type>::end();
 		}
 
 		template <typename value_type>
-		_NODISCARD typename cluster_unit<value_type>::iterator rbegin() const
+		___nodiscard___ typename cluster_unit<value_type>::iterator rbegin() const
 		{
 			return cluster_unit<value_type>::rbegin();
 		}
 
 		template <typename value_type>
-		_NODISCARD typename cluster_unit<value_type>::iterator rend() const
+		___nodiscard___ typename cluster_unit<value_type>::iterator rend() const
 		{
 			return cluster_unit<value_type>::rend();
 		}
 
 		template <typename value_type>
-		_NODISCARD const size_type size() const
+		___nodiscard___ const size_type size() const
 		{
 			return cluster_unit<value_type>::size();
 		}
 
 		template <typename value_type>
-		_NODISCARD const size_type capacity() const
+		___nodiscard___ const size_type capacity() const
 		{
 			return cluster_unit<value_type>::capacity();
 		}
 
 		template <typename value_type>
-		_NODISCARD const value_type& front() const
+		___nodiscard___ const value_type& front() const
 		{
 			return cluster_unit<value_type>::front();
 		}
 
 		template <typename value_type>
-		_NODISCARD const value_type& back() const
+		___nodiscard___ const value_type& back() const
 		{
 			return cluster_unit<value_type>::back();
 		}
 
 		template <typename value_type>
-		_NODISCARD value_type& front()
+		___nodiscard___ value_type& front()
 		{
 			return cluster_unit<value_type>::front();
 		}
 
 		template <typename value_type>
-		_NODISCARD value_type& back()
+		___nodiscard___ value_type& back()
 		{
 			return cluster_unit<value_type>::back();
 		}
 
-
 		template <typename value_type>
-		_NODISCARD bool empty() const
+		___nodiscard___ bool empty() const
 		{
 			return cluster_unit<value_type>::empty();
 		}
@@ -420,7 +419,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		_NODISCARD typename cluster_unit<value_type>::allocator_type get_allocator() const
+		___nodiscard___ typename cluster_unit<value_type>::allocator_type get_allocator() const
 		{
 			return cluster_unit<value_type>::get_allocator();
 		}
@@ -482,7 +481,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		_NODISCARD cluster_unit<value_type> get() const
+		___nodiscard___ cluster_unit<value_type> get() const
 		{
 			return cluster_unit<value_type>(this->begin<value_type>(), this->end<value_type>());
 		}
