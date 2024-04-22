@@ -10,7 +10,7 @@ int main()
 	dt0::cluster<bool, float, std::vector<int>> clusterf_ck(std::vector<bool>{1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1 ,0, 0, 1, 1, 1}, 
 								std::deque<float>{0.5, 0.4, 0.1, 0.6, -0.2, -0.8, -0.9, -0.12, -0.87},
 								dt0::cluster_unit<std::vector<int>>({ std::vector<int>{10, 20, 30, 40, 50}, 
-									                              std::vector<int>{-60, -50, -40, -30, -20} }));
+												      std::vector<int>{-60, -50, -40, -30, -20} }));
 
 	std::cout << std::boolalpha;
 
