@@ -119,12 +119,13 @@ namespace dt0
 		using byte_pointer = unsigned char*;
 		using size_type = std::size_t;
 
-	private:
 	#ifdef _WIN64
+	private:
 		/* Core heap */
 		generic_pointer _heap = nullptr;
-	#endif
+	
 	public:
+	#endif
 		___constexpr20___ cluster_unit_allocator() noexcept = default;
 
 		~cluster_unit_allocator() noexcept = default;
