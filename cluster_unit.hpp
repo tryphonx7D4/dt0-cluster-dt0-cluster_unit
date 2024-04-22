@@ -3787,7 +3787,8 @@ namespace dt0
 		class cluster_unit_core
 		{
 		public:
-
+		/* Cluster unit core variables, they are responsible for insertion and deletion of elements,
+		and also keep track of the bounds of the container */
 			value_pointer  _front;
 			value_pointer  _back;
 			module_pointer _front_module;
