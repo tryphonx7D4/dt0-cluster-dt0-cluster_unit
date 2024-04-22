@@ -52,7 +52,7 @@ namespace dt0
 {
 	/* Inheritance pair */
 	template <typename F, typename S, bool conditions = ((std::is_class_v<F>&& std::is_class_v<S>) &&
-							    !(std::is_final_v<F>&& std::is_final_v<S>))>
+		!(std::is_final_v<F>&& std::is_final_v<S>))>
 	class inheritance_pair final : public F, public S
 	{
 	public:
@@ -123,7 +123,7 @@ namespace dt0
 	private:
 		/* Core heap */
 		generic_pointer _heap = nullptr;
-	
+
 	public:
 	#endif
 		___constexpr20___ cluster_unit_allocator() noexcept = default;
@@ -235,7 +235,7 @@ namespace dt0
 			catch (std::exception _error)
 			{
 				throw cluster_error(std::string("cluster_unit_allocator<") + std::string(typeid(value_type).name()) +
-					std::string(">\nnew_module(const size_type, module_pointer const, module_pointer const)->\n::operator new(size_type): ") + 
+					std::string(">\nnew_module(const size_type, module_pointer const, module_pointer const)->\n::operator new(size_type): ") +
 					std::string(_error.what()));
 			}
 
@@ -541,7 +541,7 @@ namespace dt0
 			catch (cluster_error _error)
 			{
 				throw;
-			}		
+			}
 		#endif
 		}
 
@@ -3787,8 +3787,8 @@ namespace dt0
 		class cluster_unit_core
 		{
 		public:
-		/* Cluster unit core variables, they are responsible for insertion and deletion of elements,
-		and also keep track of the bounds of the container */
+			/* Cluster unit core variables, they are responsible for insertion and deletion of elements,
+			and also keep track of the bounds of the container */
 			value_pointer  _front;
 			value_pointer  _back;
 			module_pointer _front_module;
