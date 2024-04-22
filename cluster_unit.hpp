@@ -16,7 +16,7 @@ namespace dt0
 {
 	/* Inheritance pair */
 	template <typename F, typename S, bool conditions = ((std::is_class_v<F>&& std::is_class_v<S>) &&
-							    !(std::is_final_v<F>&& std::is_final_v<S>))>
+														!(std::is_final_v<F>&& std::is_final_v<S>))>
 	class inheritance_pair final : public F, public S
 	{
 	public:
@@ -110,7 +110,15 @@ namespace dt0
 			if (_heap == nullptr)
 			{
 				throw cluster_error(std::string("cluster_unit_allocator<") + std::string(typeid(value_type).name()) +
-					std::string(">->set_heap(const size_type, const size_type)->WINAPI:\nHeapCreate(DWORD, SIZE_T, SIZE_T) failed to retrieve default heap of the calling process!"));
+					std::string(">->set_heap(const size_type, const size_type)->WINAPI:\nHeapCreate(DWORD, SIZE_T, SIZE_T) failed to create private heap!"));
+			}
+
+			auto _result = HeapLock(_heap);
+
+			if (_result != TRUE)
+			{
+				throw cluster_error(std::string("cluster_unit_allocator<") + std::string(typeid(value_type).name()) +
+					std::string(">->set_heap(const size_type, const size_type)->WINAPI:\nHeapLock(HANDLE) failed to lock private heap!"));
 			}
 		}
 
@@ -130,7 +138,15 @@ namespace dt0
 
 			if (_heap != GetProcessHeap())
 			{
-				auto _result = HeapDestroy(_heap);
+				auto _result = HeapUnlock(_heap);
+
+				if (_result != TRUE)
+				{
+					throw cluster_error(std::string("cluster_unit_allocator<") + std::string(typeid(value_type).name()) +
+						std::string(">->free_heap()->WINAPI:\nHeapUnlock(HANDLE) failed to unlock private heap!"));
+				}
+
+				_result = HeapDestroy(_heap);
 
 				if (_result != TRUE)
 				{
