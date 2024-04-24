@@ -490,7 +490,7 @@ namespace dt0
 	};
 
 	template <typename... Rs>
-	___nodiscard___ cluster<typename Rs::value_type...> new_cluster(Rs&&... ranges)
+	___nodiscard___ cluster<typename Rs::value_type...> make_cluster(Rs&&... ranges)
 	{
 		return cluster<typename Rs::value_type...>(ranges...);
 	}
