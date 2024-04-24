@@ -488,6 +488,12 @@ namespace dt0
 			return cluster_unit<value_type>(this->begin<value_type>(), this->end<value_type>());
 		}
 	};
+
+	template <typename... Rs>
+	___nodiscard___ cluster<typename Rs::value_type...> new_cluster(Rs&&... ranges)
+	{
+		return cluster<typename Rs::value_type...>(ranges...);
+	}
 }
 
 #endif /* CLUSTER_HPP */
