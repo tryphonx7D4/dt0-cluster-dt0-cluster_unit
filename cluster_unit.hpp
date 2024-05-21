@@ -3176,7 +3176,7 @@ namespace dt0
 			}
 		}
 
-		 template <typename C> void _absorb(C _unit, bool _at_front) noexcept(false)
+		template <typename C> void _absorb(C _unit, bool _at_front) noexcept(false)
 		{
 			try
 			{
