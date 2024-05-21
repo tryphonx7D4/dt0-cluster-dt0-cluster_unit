@@ -145,7 +145,7 @@ namespace dt0
 		{
 			try
 			{
-				iterator _output = std::move(cluster_unit<value_type>::insert(left, right, val));
+				typename cluster_unit<value_type>::iterator _output = std::move(cluster_unit<value_type>::insert(left, right, val));
 
 				return _output;
 			}
@@ -161,7 +161,7 @@ namespace dt0
 		{
 			try
 			{
-				iterator _output = std::move(cluster_unit<value_type>::insert(left, right, std::move(val)));
+				typename cluster_unit<value_type>::iterator _output = std::move(cluster_unit<value_type>::insert(left, right, std::move(val)));
 
 				return _output;
 			}
