@@ -1406,7 +1406,7 @@ namespace dt0
 		}
 
 		/* Internal: Inserts value at specified position */
-		template <typename R> void _insert(iterator&& _left, iterator&& _right, R _val) noexcept(false)
+		template <typename R> ___nodiscard___ iterator _insert(iterator&& _left, iterator&& _right, R _val) noexcept(false)
 		{
 			if (_left.current_module() == _right.current_module())
 			{
@@ -1569,10 +1569,9 @@ namespace dt0
 							std::string(">->_insert(iterator&&, iterator&&, R): Inner array can neither be moved nor copied to!"));
 					}
 
-					_left = iterator(_new_module, (_new_module->_begin + (_right_distance - 1)));
-					_right = iterator(_new_module, (_new_module->_begin + (_right_distance + 1)));
-
 					delete[] _temp_array;
+
+					return iterator(_new_module, (_new_module->_begin + _right_distance));
 				}
 
 				else if ((_previous == nullptr) && (_next != nullptr))
@@ -1666,7 +1665,7 @@ namespace dt0
 							}
 						}
 
-						_left = iterator(_core._front_module, (_core._front_module->_begin + (_left_distance - 1)));
+						return iterator(_core._front_module, (_core._front_module->_begin + _left_distance));
 					}
 
 					else
@@ -1821,11 +1820,10 @@ namespace dt0
 
 						delete[] _temp_array;
 
-						_left = iterator(_new_module, (_new_module->_begin + (_right_distance - 1)));
-						_right = iterator(_new_module, (_new_module->_begin + (_right_distance + 1)));
-
 						_core._front_module = _new_module;
 						_core._front = _core._front_module->_begin;
+
+						return iterator(_new_module, (_new_module->_begin + _right_distance));
 					}
 				}
 
@@ -1920,7 +1918,7 @@ namespace dt0
 							}
 						}
 
-						_right = iterator(_core._back_module, (_core._back_module->_begin + (_right_distance + 1)));
+						return iterator(_core._back_module, (_core._back_module->_begin + _right_distance));
 					}
 
 					else
@@ -2073,11 +2071,10 @@ namespace dt0
 								std::string(">->_insert(iterator&&, iterator&&, R): Inner array can neither be moved nor copied to!"));
 						}
 
-						_left = iterator(_new_module, (_new_module->_begin + (_right_distance - 1)));
-						_right = iterator(_new_module, (_new_module->_begin + (_right_distance + 1)));
-
 						_core._back_module = _new_module;
 						_core._back = (_core._back_module->_end - 1);
+
+						return iterator(_new_module, (_new_module->_begin + _right_distance));
 					}
 				}
 
@@ -2172,7 +2169,7 @@ namespace dt0
 							}
 						}
 
-						_left = iterator(_core._front_module, (_core._front_module->_begin + (_left_distance - 1)));
+						return iterator(_core._front_module, (_core._front_module->_begin + _left_distance));
 					}
 
 					else if (_core._back != (_core._back_module->_end - 1))
@@ -2264,7 +2261,7 @@ namespace dt0
 							}
 						}
 
-						_right = iterator(_core._back_module, (_core._back_module->_begin + (_right_distance + 1)));
+						return iterator(_core._back_module, (_core._back_module->_begin + _right_distance));
 					}
 
 					else
@@ -2415,9 +2412,6 @@ namespace dt0
 								std::string(">->_insert(iterator&&, iterator&&, R): Inner array can neither be moved nor copied to!"));
 						}
 
-						_left = iterator(_new_module, (_new_module->_begin + (_right_distance - 1)));
-						_right = iterator(_new_module, (_new_module->_begin + (_right_distance + 1)));
-
 						_core._front_module = _new_module;
 						_core._back_module = _new_module;
 
@@ -2425,6 +2419,8 @@ namespace dt0
 						_core._back = (_core._back_module->_end - 1);
 
 						delete[] _temp_array;
+
+						return iterator(_new_module, (_new_module->_begin + _right_distance));
 					}
 				}
 			}
@@ -2481,6 +2477,8 @@ namespace dt0
 							std::string(">->_insert(iterator&&, iterator&&, R): Can not insert value!"));
 					}
 				}
+
+				return iterator(_new_module, _new_module->_begin);
 			}
 		}
 
@@ -3277,17 +3275,29 @@ namespace dt0
 			}
 		}
 
-		void insert(iterator left, iterator right, const_lvalue_reference val)
+		___nodiscard___ iterator insert(iterator left, iterator right, const_lvalue_reference val)
 		{
 			try
 			{
+				iterator _output = nullptr;
+
 				if (((left == this->rend()) || (left == this->begin())) && ((right == this->begin()) || (right == this->rend())))
+				{
 					this->_write_to_front<const_lvalue_reference>(val);
 
+					_output = std::move(this->begin());
+				}
+
 				else if (((left == this->rbegin()) || (left == this->end())) && ((right == this->end()) || (right == this->rbegin())))
+				{
 					this->_write_to_back<const_lvalue_reference>(val);
 
-				else this->_insert<const_lvalue_reference>(std::move(left), std::move(right), val);
+					_output = std::move(this->rbegin());
+				}
+
+				else _output = std::move(this->_insert<const_lvalue_reference>(std::move(left), std::move(right), val));
+
+				return _output;
 			}
 
 			catch (cluster_error _error)
@@ -3296,17 +3306,29 @@ namespace dt0
 			}
 		}
 
-		void insert(iterator left, iterator right, rvalue_reference val)
+		iterator insert(iterator left, iterator right, rvalue_reference val)
 		{
 			try
 			{
+				iterator _output = nullptr;
+
 				if (((left == this->rend()) || (left == this->begin())) && ((right == this->begin()) || (right == this->rend())))
+				{
 					this->_write_to_front<rvalue_reference>(std::move(val));
 
+					_output = std::move(this->begin());
+				}
+
 				else if (((left == this->rbegin()) || (left == this->end())) && ((right == this->end()) || (right == this->rbegin())))
+				{
 					this->_write_to_back<rvalue_reference>(std::move(val));
 
-				else this->_insert<rvalue_reference>(std::move(left), std::move(right), std::move(val));
+					_output = std::move(this->rbegin());
+				}
+
+				else _output = std::move(this->_insert<rvalue_reference>(std::move(left), std::move(right), std::move(val)));
+
+				return _output;
 			}
 
 			catch (cluster_error _error)
