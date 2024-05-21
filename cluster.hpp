@@ -141,11 +141,13 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, const value_type& val)
+		typename cluster_unit<value_type>::iterator insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, const value_type& val)
 		{
 			try
 			{
-				cluster_unit<value_type>::insert(left, right, val);
+				iterator _output = std::move(cluster_unit<value_type>::insert(left, right, val));
+
+				return _output;
 			}
 
 			catch (cluster_error _error)
@@ -155,11 +157,13 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, value_type&& val)
+		typename cluster_unit<value_type>::iterator insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, value_type&& val)
 		{
 			try
 			{
-				cluster_unit<value_type>::insert(left, right, std::move(val));
+				iterator _output = std::move(cluster_unit<value_type>::insert(left, right, std::move(val)));
+
+				return _output;
 			}
 
 			catch (cluster_error _error)
