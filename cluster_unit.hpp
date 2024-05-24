@@ -3275,7 +3275,7 @@ namespace dt0
 			}
 		}
 
-		___nodiscard___ iterator insert(iterator left, iterator right, const_lvalue_reference val)
+		iterator insert(iterator left, iterator right, const_lvalue_reference val)
 		{
 			try
 			{
