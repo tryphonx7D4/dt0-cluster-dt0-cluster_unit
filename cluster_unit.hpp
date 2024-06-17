@@ -576,17 +576,15 @@ namespace dt0
 			}
 		#endif
 
-			for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
 					this->_write_to_back(*_iterator);
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 		}
 
@@ -621,17 +619,15 @@ namespace dt0
 			}
 		#endif
 
-			for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
 					this->_write_to_back(*_iterator);
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 
 			return *this;
@@ -658,17 +654,15 @@ namespace dt0
 			}
 		#endif
 
-			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (iterator _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 					this->_write_to_back<const_lvalue_reference>(*_iterator);
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 		}
 
@@ -693,17 +687,15 @@ namespace dt0
 			}
 		#endif
 
-			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (iterator _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 
 			other.clear();
@@ -731,17 +723,15 @@ namespace dt0
 			}
 		#endif
 
-			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 		}
 
@@ -766,17 +756,49 @@ namespace dt0
 			}
 		#endif
 
-			for (iterator _iterator = beginning; _iterator != post_end; ++_iterator)
+			try
 			{
-				try
-				{
+				for (iterator _iterator = beginning; _iterator != post_end; ++_iterator)
 					this->_write_to_back<const_lvalue_reference>(*_iterator);
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		}
+
+		/* Assign cluster unit using cluster unit iterators */
+		template <typename other_iterator>
+		___constexpr20___ cluster_unit(other_iterator beginning, other_iterator post_end)
+		{
+			if ((this->begin() == beginning) && (this->end() == post_end))
+			{
+				throw cluster_error(std::string("cluster_unit<") + std::string(typeid(value_type).name()) +
+					std::string(">: Self-assignment not allowed!"));
+			}
+
+		#ifdef _WIN64
+			try
+			{
+				_core.set_heap();
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
+			}
+		#endif
+
+			try
+			{
+				for (other_iterator _iterator = beginning; _iterator != post_end; ++_iterator)
+					this->_write_to_back<const_lvalue_reference>(*_iterator);
+			}
+
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 		}
 
@@ -814,17 +836,15 @@ namespace dt0
 			}
 		#endif
 
-			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 					this->_write_to_back<const_lvalue_reference>(*_iterator);
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 
 			return *this;
@@ -864,17 +884,15 @@ namespace dt0
 			}
 		#endif
 
-			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
-				}
-
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			}
+				
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 
 			other.clear();
@@ -917,17 +935,15 @@ namespace dt0
 			}
 		#endif
 
-			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 
 			return *this;
@@ -3275,7 +3291,7 @@ namespace dt0
 			}
 		}
 
-		iterator insert(iterator left, iterator right, const_lvalue_reference val)
+		___nodiscard___ iterator insert(iterator left, iterator right, const_lvalue_reference val)
 		{
 			try
 			{
@@ -3387,17 +3403,15 @@ namespace dt0
 
 		void prepend_range(std::initializer_list<value_type>&& range)
 		{
-			for (auto _iterator = (range.end() - 1); _iterator != (range.begin() - 1); --_iterator)
+			try
 			{
-				try
-				{
+				for (auto _iterator = (range.end() - 1); _iterator != (range.begin() - 1); --_iterator)
 					this->_write_to_front<const_lvalue_reference>(*_iterator);
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 		}
 
@@ -3453,17 +3467,15 @@ namespace dt0
 
 		void append_range(std::initializer_list<value_type>&& range)
 		{
-			for (auto _iterator = range.begin(); _iterator != range.end(); ++_iterator)
+			try
 			{
-				try
-				{
+				for (auto _iterator = range.begin(); _iterator != range.end(); ++_iterator)
 					this->_write_to_back<const_lvalue_reference>(*_iterator);
-				}
+			}
 
-				catch (cluster_error _error)
-				{
-					throw;
-				}
+			catch (cluster_error _error)
+			{
+				throw;
 			}
 		}
 
