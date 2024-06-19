@@ -29,7 +29,7 @@ namespace dt0
 		___constexpr20___ cluster(range_type&&... ranges) : cluster_unit<Us>(std::move(ranges))... {}
 
 		template <typename value_type>
-		void assign(std::initializer_list<value_type> other)
+		___constexpr20___ void assign(std::initializer_list<value_type> other)
 		{
 			try
 			{
@@ -43,7 +43,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void assign(const cluster_unit<value_type>& other)
+		___constexpr20___ void assign(const cluster_unit<value_type>& other)
 		{
 			try
 			{
@@ -57,7 +57,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void assign(cluster_unit<value_type>&& other) noexcept(false)
+		___constexpr20___ void assign(cluster_unit<value_type>&& other) noexcept(false)
 		{
 			try
 			{
@@ -71,7 +71,7 @@ namespace dt0
 		}
 
 		template <typename value_type, typename range_type>
-		void assign(range_type other)
+		___constexpr20___ void assign(range_type other)
 		{
 			try
 			{
@@ -85,7 +85,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void push_front(const value_type& val)
+		___constexpr20___ void push_front(const value_type& val)
 		{
 			try
 			{
@@ -99,7 +99,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void push_front(value_type&& val)
+		___constexpr20___ void push_front(value_type&& val)
 		{
 			try
 			{
@@ -113,7 +113,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void push_back(const value_type& val)
+		___constexpr20___ void push_back(const value_type& val)
 		{
 			try
 			{
@@ -127,7 +127,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void push_back(value_type&& val)
+		___constexpr20___ void push_back(value_type&& val)
 		{
 			try
 			{
@@ -141,7 +141,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		typename cluster_unit<value_type>::iterator insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, const value_type& val)
+		___constexpr20___ typename cluster_unit<value_type>::iterator insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, const value_type& val)
 		{
 			try
 			{
@@ -157,7 +157,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		typename cluster_unit<value_type>::iterator insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, value_type&& val)
+		___constexpr20___ typename cluster_unit<value_type>::iterator insert(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, value_type&& val)
 		{
 			try
 			{
@@ -173,7 +173,7 @@ namespace dt0
 		}
 
 		template <typename value_type, typename... Args>
-		void emplace_front(Args&&... constructor_args)
+		___constexpr20___ void emplace_front(Args&&... constructor_args)
 		{
 			try
 			{
@@ -187,7 +187,7 @@ namespace dt0
 		}
 
 		template <typename value_type, typename... Args>
-		void emplace_back(Args&&... constructor_args)
+		___constexpr20___ void emplace_back(Args&&... constructor_args)
 		{
 			try
 			{
@@ -201,7 +201,7 @@ namespace dt0
 		}
 
 		template <typename value_type, typename... Args>
-		void emplace(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, Args&&... constructor_args)
+		___constexpr20___ void emplace(typename cluster_unit<value_type>::iterator left, typename cluster_unit<value_type>::iterator right, Args&&... constructor_args)
 		{
 			try
 			{
@@ -215,7 +215,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void prepend_range(std::initializer_list<value_type>&& range)
+		___constexpr20___ void prepend_range(std::initializer_list<value_type>&& range)
 		{
 			try
 			{
@@ -229,7 +229,7 @@ namespace dt0
 		}
 
 		template <typename value_type, typename range_type>
-		void prepend_range(range_type range)
+		___constexpr20___ void prepend_range(range_type range)
 		{
 			try
 			{
@@ -246,7 +246,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void append_range(std::initializer_list<value_type>&& range)
+		___constexpr20___ void append_range(std::initializer_list<value_type>&& range)
 		{
 			try
 			{
@@ -260,7 +260,7 @@ namespace dt0
 		}
 
 		template <typename value_type, typename range_type>
-		void append_range(range_type range)
+		___constexpr20___ void append_range(range_type range)
 		{
 			try
 			{
@@ -277,7 +277,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void pop_front()
+		___constexpr20___ void pop_front()
 		{
 			try
 			{
@@ -291,7 +291,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void pop_back()
+		___constexpr20___ void pop_back()
 		{
 			try
 			{
@@ -305,7 +305,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void erase(typename cluster_unit<value_type>::iterator pos)
+		___constexpr20___ void erase(typename cluster_unit<value_type>::iterator pos)
 		{
 			try
 			{
@@ -319,7 +319,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void clear()
+		___constexpr20___ void clear()
 		{
 			try
 			{
@@ -333,7 +333,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		___nodiscard___ typename cluster_unit<value_type>::iterator find(const value_type val) const
+		___nodiscard___ ___constexpr20___ typename cluster_unit<value_type>::iterator find(const value_type val) const
 		{
 			try
 			{
@@ -347,91 +347,91 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		___nodiscard___ typename cluster_unit<value_type>::iterator begin() const
+		___nodiscard___ ___constexpr20___ typename cluster_unit<value_type>::iterator begin() const
 		{
 			return cluster_unit<value_type>::begin();
 		}
 
 		template <typename value_type>
-		___nodiscard___ typename cluster_unit<value_type>::iterator end() const
+		___nodiscard___ ___constexpr20___ typename cluster_unit<value_type>::iterator end() const
 		{
 			return cluster_unit<value_type>::end();
 		}
 
 		template <typename value_type>
-		___nodiscard___ typename cluster_unit<value_type>::iterator rbegin() const
+		___nodiscard___ ___constexpr20___ typename cluster_unit<value_type>::iterator rbegin() const
 		{
 			return cluster_unit<value_type>::rbegin();
 		}
 
 		template <typename value_type>
-		___nodiscard___ typename cluster_unit<value_type>::iterator rend() const
+		___nodiscard___ ___constexpr20___ typename cluster_unit<value_type>::iterator rend() const
 		{
 			return cluster_unit<value_type>::rend();
 		}
 
 		template <typename value_type>
-		___nodiscard___ const size_type size() const
+		___nodiscard___ ___constexpr20___ const size_type size() const
 		{
 			return cluster_unit<value_type>::size();
 		}
 
 		template <typename value_type>
-		___nodiscard___ const size_type capacity() const
+		___nodiscard___ ___constexpr20___ const size_type capacity() const
 		{
 			return cluster_unit<value_type>::capacity();
 		}
 
 		template <typename value_type>
-		___nodiscard___ const value_type& front() const
+		___nodiscard___ ___constexpr20___ const value_type& front() const
 		{
 			return cluster_unit<value_type>::front();
 		}
 
 		template <typename value_type>
-		___nodiscard___ const value_type& back() const
+		___nodiscard___ ___constexpr20___ const value_type& back() const
 		{
 			return cluster_unit<value_type>::back();
 		}
 
 		template <typename value_type>
-		___nodiscard___ value_type& front()
+		___nodiscard___ ___constexpr20___ value_type& front()
 		{
 			return cluster_unit<value_type>::front();
 		}
 
 		template <typename value_type>
-		___nodiscard___ value_type& back()
+		___nodiscard___ ___constexpr20___ value_type& back()
 		{
 			return cluster_unit<value_type>::back();
 		}
 
 		template <typename value_type>
-		___nodiscard___ bool empty() const
+		___nodiscard___ ___constexpr20___ bool empty() const
 		{
 			return cluster_unit<value_type>::empty();
 		}
 
 		template <typename value_type>
-		void shrink_to_fit()
+		___constexpr20___ void shrink_to_fit()
 		{
 			cluster_unit<value_type>::shrink_to_fit();
 		}
 
 		template <typename value_type>
-		void resize(const size_type new_size)
+		___constexpr20___ void resize(const size_type new_size)
 		{
 			cluster_unit<value_type>::resize(new_size);
 		}
 
 		template <typename value_type>
-		___nodiscard___ typename cluster_unit<value_type>::allocator_type get_allocator() const
+		___nodiscard___ ___constexpr20___ typename cluster_unit<value_type>::allocator_type get_allocator() const
 		{
 			return cluster_unit<value_type>::get_allocator();
 		}
 
 		template <typename value_type>
-		void absorb_front(cluster_unit<value_type>& other)
+		___constexpr20___ void absorb_front(cluster_unit<value_type>& other)
 		{
 			try
 			{
@@ -445,7 +445,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void absorb_front(cluster_unit<value_type>&& other) noexcept(false)
+		___constexpr20___ void absorb_front(cluster_unit<value_type>&& other) noexcept(false)
 		{
 			try
 			{
@@ -459,7 +459,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void absorb_back(cluster_unit<value_type>& other)
+		___constexpr20___ void absorb_back(cluster_unit<value_type>& other)
 		{
 			try
 			{
@@ -473,7 +473,7 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		void absorb_back(cluster_unit<value_type>&& other) noexcept(false)
+		___constexpr20___ void absorb_back(cluster_unit<value_type>&& other) noexcept(false)
 		{
 			try
 			{
@@ -487,14 +487,14 @@ namespace dt0
 		}
 
 		template <typename value_type>
-		___nodiscard___ cluster_unit<value_type> get() const
+		___nodiscard___ ___constexpr20___ cluster_unit<value_type> get() const
 		{
 			return cluster_unit<value_type>(this->begin<value_type>(), this->end<value_type>());
 		}
 	};
 
 	template <typename... Rs>
-	___nodiscard___ cluster<typename Rs::value_type...> make_cluster(Rs&&... ranges)
+	___nodiscard___ ___constexpr20___ cluster<typename Rs::value_type...> make_cluster(Rs&&... ranges)
 	{
 		return cluster<typename Rs::value_type...>(ranges...);
 	}
