@@ -128,7 +128,7 @@ namespace dt0
 	#endif
 		___constexpr20___ cluster_unit_allocator() noexcept = default;
 
-		~cluster_unit_allocator() noexcept = default;
+		___constexpr20___ ~cluster_unit_allocator() noexcept = default;
 
 	#ifdef _WIN64
 		___constexpr20___ void set_heap()
@@ -319,27 +319,27 @@ namespace dt0
 		iterator_core _core{ nullptr, nullptr };
 
 	public:
-		cluster_unit_iterator() noexcept = default;
+		___constexpr20___ cluster_unit_iterator() noexcept = default;
 
-		cluster_unit_iterator(std::nullptr_t) noexcept
+		___constexpr20___ cluster_unit_iterator(std::nullptr_t) noexcept
 		{
 			_core._modules_iterator = nullptr;
 			_core._values_iterator = nullptr;
 		}
 
-		cluster_unit_iterator(module_pointer const current_module, value_pointer const current_value) noexcept
+		___constexpr20___ cluster_unit_iterator(module_pointer const current_module, value_pointer const current_value) noexcept
 		{
 			_core._modules_iterator = current_module;
 			_core._values_iterator = current_value;
 		}
 
-		cluster_unit_iterator(const cluster_unit_iterator& other) noexcept
+		___constexpr20___ cluster_unit_iterator(const cluster_unit_iterator& other) noexcept
 		{
 			_core._modules_iterator = other.current_module();
 			_core._values_iterator = other.current_value();
 		}
 
-		cluster_unit_iterator(cluster_unit_iterator&& other) noexcept
+		___constexpr20___ cluster_unit_iterator(cluster_unit_iterator&& other) noexcept
 		{
 			_core._modules_iterator = other.current_module();
 			_core._values_iterator = other.current_value();
@@ -387,7 +387,7 @@ namespace dt0
 			return (_core._modules_iterator->_begin - 1);
 		}
 
-		const cluster_unit_iterator& operator= (std::nullptr_t) noexcept
+		___constexpr20___ const cluster_unit_iterator& operator= (std::nullptr_t) noexcept
 		{
 			_core._modules_iterator = nullptr;
 			_core._values_iterator = nullptr;
@@ -395,7 +395,7 @@ namespace dt0
 			return *this;
 		}
 
-		const cluster_unit_iterator& operator= (const cluster_unit_iterator& other) noexcept
+		___constexpr20___ const cluster_unit_iterator& operator= (const cluster_unit_iterator& other) noexcept
 		{
 			_core._modules_iterator = other.current_module();
 			_core._values_iterator = other.current_value();
@@ -403,7 +403,7 @@ namespace dt0
 			return *this;
 		}
 
-		const cluster_unit_iterator& operator= (cluster_unit_iterator&& other) noexcept
+		___constexpr20___ const cluster_unit_iterator& operator= (cluster_unit_iterator&& other) noexcept
 		{
 			_core._modules_iterator = other.current_module();
 			_core._values_iterator = other.current_value();
@@ -411,7 +411,7 @@ namespace dt0
 			return *this;
 		}
 
-		value_pointer const operator-> () const
+		___constexpr20___ value_pointer const operator-> () const
 		{
 			return _core._values_iterator;
 		}
@@ -426,7 +426,7 @@ namespace dt0
 			return *_core._values_iterator;
 		}
 
-		const cluster_unit_iterator& operator++ ()
+		___constexpr20___ const cluster_unit_iterator& operator++ ()
 		{
 			++_core._values_iterator;
 
@@ -442,7 +442,7 @@ namespace dt0
 			return *this;
 		}
 
-		const cluster_unit_iterator& operator-- ()
+		___constexpr20___ const cluster_unit_iterator& operator-- ()
 		{
 			--_core._values_iterator;
 
@@ -458,7 +458,7 @@ namespace dt0
 			return *this;
 		}
 
-		cluster_unit_iterator operator++ (int)
+		___constexpr20___ cluster_unit_iterator operator++ (int)
 		{
 			cluster_unit_iterator _output = *this;
 
@@ -467,7 +467,7 @@ namespace dt0
 			return _output;
 		}
 
-		cluster_unit_iterator operator-- (int)
+		___constexpr20___ cluster_unit_iterator operator-- (int)
 		{
 			cluster_unit_iterator _output = *this;
 
@@ -476,7 +476,7 @@ namespace dt0
 			return _output;
 		}
 
-		const cluster_unit_iterator& operator+ (const size_type offset)
+		___constexpr20___ const cluster_unit_iterator& operator+ (const size_type offset)
 		{
 			for (size_type i = 0; i < offset; ++i)
 				++(*this);
@@ -484,7 +484,7 @@ namespace dt0
 			return *this;
 		}
 
-		const cluster_unit_iterator& operator- (const size_type offset)
+		___constexpr20___ const cluster_unit_iterator& operator- (const size_type offset)
 		{
 			for (size_type i = 0; i < offset; ++i)
 				--(*this);
@@ -492,7 +492,7 @@ namespace dt0
 			return *this;
 		}
 
-		___nodiscard___ bool operator!= (const cluster_unit_iterator& other) const
+		___nodiscard___ ___constexpr20___ bool operator!= (const cluster_unit_iterator& other) const
 		{
 			if (_core._values_iterator != other.current_value())
 				return true;
@@ -500,7 +500,7 @@ namespace dt0
 			return false;
 		}
 
-		___nodiscard___ bool operator== (const cluster_unit_iterator& other) const
+		___nodiscard___ ___constexpr20___ bool operator== (const cluster_unit_iterator& other) const
 		{
 			if (_core._values_iterator == other.current_value())
 				return true;
@@ -934,7 +934,7 @@ namespace dt0
 		}
 
 		/* Destructor */
-		~cluster_unit() noexcept(false)
+		___constexpr20___ ~cluster_unit() noexcept(false)
 		{
 			try
 			{
