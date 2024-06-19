@@ -5,4 +5,4 @@ The cluster unit can also be used as a standalone container. It has it's own ite
 
 When using the cluster you have to specify the data type of the cluster unit when calling any member function. Some member functions like the insert, push_front and push_back functions don't require it, but other functions need it.
 
-The cluster and cluster unit headers together with the main.cpp file provided here were all written in Visual Studio and compiled and tested with the MSVC compiler.
+The cluster and cluster unit headers together with the main.cpp file provided here were all written in Visual Studio and compiled and tested with the MSVC and Clang compiler.
