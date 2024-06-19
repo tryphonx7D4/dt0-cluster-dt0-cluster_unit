@@ -131,7 +131,7 @@ namespace dt0
 		~cluster_unit_allocator() noexcept = default;
 
 	#ifdef _WIN64
-		void set_heap()
+		___constexpr20___ void set_heap()
 		{
 			_heap = GetProcessHeap();
 
@@ -142,7 +142,7 @@ namespace dt0
 			}
 		}
 
-		void set_heap(const size_type initial_size, const size_type maximum_size)
+		___constexpr20___ void set_heap(const size_type initial_size, const size_type maximum_size)
 		{
 			_heap = HeapCreate(HEAP_CREATE_ENABLE_EXECUTE, initial_size, maximum_size);
 
@@ -161,7 +161,7 @@ namespace dt0
 			}
 		}
 
-		void free_heap()
+		___constexpr20___ void free_heap()
 		{
 			if (_heap == nullptr)
 			{
@@ -198,7 +198,7 @@ namespace dt0
 		}
 	#endif
 
-		___nodiscard___ module_pointer new_module(const size_type array_size, module_pointer const previous, module_pointer const next)
+		___nodiscard___ ___constexpr20___ module_pointer new_module(const size_type array_size, module_pointer const previous, module_pointer const next)
 		{
 		#ifdef _WIN64
 			if (_heap != nullptr)
@@ -249,7 +249,7 @@ namespace dt0
 		#endif
 		}
 
-		void free_module(module_pointer current)
+		___constexpr20___ void free_module(module_pointer current)
 		{
 		#ifdef _WIN64
 			if (_heap != nullptr)
@@ -286,7 +286,7 @@ namespace dt0
 		}
 
 	#ifdef _WIN64
-		___nodiscard___ bool heap_pointer_null() const
+		___nodiscard___ ___constexpr20___ bool heap_pointer_null() const
 		{
 			if (_heap == nullptr)
 				return true;
@@ -347,42 +347,42 @@ namespace dt0
 
 		~cluster_unit_iterator() noexcept = default;
 
-		___nodiscard___ module_pointer const current_module() const
+		___nodiscard___ ___constexpr20___ module_pointer const current_module() const
 		{
 			return _core._modules_iterator;
 		}
 
-		___nodiscard___ value_pointer const current_value() const
+		___nodiscard___ ___constexpr20___ value_pointer const current_value() const
 		{
 			return _core._values_iterator;
 		}
 
-		___nodiscard___ module_pointer const previous_module() const
+		___nodiscard___ ___constexpr20___ module_pointer const previous_module() const
 		{
 			return _core._modules_iterator->_antecessor;
 		}
 
-		___nodiscard___ module_pointer const next_module() const
+		___nodiscard___ ___constexpr20___ module_pointer const next_module() const
 		{
 			return _core._modules_iterator->_successor;
 		}
 
-		___nodiscard___ value_pointer const array_begin() const
+		___nodiscard___ ___constexpr20___ value_pointer const array_begin() const
 		{
 			return _core._modules_iterator->_begin;
 		}
 
-		___nodiscard___ value_pointer const array_end() const
+		___nodiscard___ ___constexpr20___ value_pointer const array_end() const
 		{
 			return _core._modules_iterator->_end;
 		}
 
-		___nodiscard___ value_pointer const array_rbegin() const
+		___nodiscard___ ___constexpr20___ value_pointer const array_rbegin() const
 		{
 			return (_core._modules_iterator->_end - 1);
 		}
 
-		___nodiscard___ value_pointer const array_rend() const
+		___nodiscard___ ___constexpr20___ value_pointer const array_rend() const
 		{
 			return (_core._modules_iterator->_begin - 1);
 		}
@@ -416,12 +416,12 @@ namespace dt0
 			return _core._values_iterator;
 		}
 
-		const_lvalue_reference operator* () const
+		___nodiscard___ ___constexpr20___ const_lvalue_reference operator* () const
 		{
 			return *_core._values_iterator;
 		}
 
-		lvalue_reference operator* ()
+		___nodiscard___ ___constexpr20___ lvalue_reference operator* ()
 		{
 			return *_core._values_iterator;
 		}
@@ -576,20 +576,22 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
 			{
-				for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back(*_iterator);
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 		}
 
 		/* Initializer list assignment */
-		const cluster_unit& operator= (std::initializer_list<value_type> initializer_array)
+		___constexpr20___ const cluster_unit& operator= (std::initializer_list<value_type> initializer_array)
 		{
 			if (!this->empty())
 			{
@@ -619,15 +621,17 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
 			{
-				for (auto _iterator = initializer_array.begin(); _iterator != initializer_array.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back(*_iterator);
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 
 			return *this;
@@ -654,15 +658,17 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
-				for (iterator _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back<const_lvalue_reference>(*_iterator);
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 		}
 
@@ -687,15 +693,17 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
-				for (iterator _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 
 			other.clear();
@@ -723,15 +731,17 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
-				for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 		}
 
@@ -756,54 +766,22 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (iterator _iterator = beginning; _iterator != post_end; ++_iterator)
 			{
-				for (iterator _iterator = beginning; _iterator != post_end; ++_iterator)
+				try
+				{
 					this->_write_to_back<const_lvalue_reference>(*_iterator);
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
-			}
-		}
-
-		/* Assign cluster unit using cluster unit iterators */
-		template <typename other_iterator>
-		___constexpr20___ cluster_unit(other_iterator beginning, other_iterator post_end)
-		{
-			if ((this->begin() == beginning) && (this->end() == post_end))
-			{
-				throw cluster_error(std::string("cluster_unit<") + std::string(typeid(value_type).name()) +
-					std::string(">: Self-assignment not allowed!"));
-			}
-
-		#ifdef _WIN64
-			try
-			{
-				_core.set_heap();
-			}
-
-			catch (cluster_error _error)
-			{
-				throw;
-			}
-		#endif
-
-			try
-			{
-				for (other_iterator _iterator = beginning; _iterator != post_end; ++_iterator)
-					this->_write_to_back<const_lvalue_reference>(*_iterator);
-			}
-
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 		}
 
 		/* Copy assignment */
-		const cluster_unit& operator= (const cluster_unit& other)
+		___constexpr20___ const cluster_unit& operator= (const cluster_unit& other)
 		{
 			if (this == __builtin_addressof(other))
 				return *this;
@@ -836,22 +814,24 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
-				for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back<const_lvalue_reference>(*_iterator);
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 
 			return *this;
 		}
 
 		/* Move assignment */
-		const cluster_unit& operator= (cluster_unit&& other) noexcept(false)
+		___constexpr20___ const cluster_unit& operator= (cluster_unit&& other) noexcept(false)
 		{
 			if (this == __builtin_addressof(other))
 				return *this;
@@ -884,15 +864,17 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
-				for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
-			}
-				
-			catch (cluster_error _error)
-			{
-				throw;
+				}
+
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 
 			other.clear();
@@ -902,7 +884,7 @@ namespace dt0
 
 		/* Range assignment */
 		template <typename range_type>
-		const cluster_unit& operator= (range_type other)
+		___constexpr20___ const cluster_unit& operator= (range_type other)
 		{
 			if (reinterpret_cast<generic_pointer>(this) == reinterpret_cast<generic_pointer>(__builtin_addressof(other)))
 				return *this;
@@ -935,15 +917,17 @@ namespace dt0
 			}
 		#endif
 
-			try
+			for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
 			{
-				for (auto _iterator = other.begin(); _iterator != other.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back<rvalue_reference>(std::move(*_iterator));
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 
 			return *this;
@@ -965,7 +949,7 @@ namespace dt0
 
 	private:
 		/* Internal: Write to front */
-		template <typename R> void _write_to_front(R _val)
+		template <typename R> ___constexpr20___ void _write_to_front(R _val)
 		{
 			if ((_core._front == nullptr) && (_core._back == nullptr))
 			{
@@ -1109,7 +1093,7 @@ namespace dt0
 		}
 
 		/* Internal: Writes to back */
-		template <typename R> void _write_to_back(R _val)
+		template <typename R> ___constexpr20___ void _write_to_back(R _val)
 		{
 			if ((_core._front == nullptr) && (_core._back == nullptr))
 			{
@@ -1253,7 +1237,7 @@ namespace dt0
 		}
 
 		/* Internal: Free from front */
-		void _free_from_front()
+		___constexpr20___ void _free_from_front()
 		{
 			if (_core._front == _core._back)
 			{
@@ -1312,7 +1296,7 @@ namespace dt0
 		}
 
 		/* Internal: Free from back */
-		void _free_from_back()
+		___constexpr20___ void _free_from_back()
 		{
 			if (_core._front == _core._back)
 			{
@@ -1371,7 +1355,7 @@ namespace dt0
 		}
 
 		/* Internal: Frees cluster unit */
-		void _free_cluster_unit()
+		___constexpr20___ void _free_cluster_unit()
 		{
 			if ((_core._front != nullptr) && (_core._back != nullptr))
 			{
@@ -1422,7 +1406,7 @@ namespace dt0
 		}
 
 		/* Internal: Inserts value at specified position */
-		template <typename R> ___nodiscard___ iterator _insert(iterator&& _left, iterator&& _right, R _val) noexcept(false)
+		template <typename R> ___nodiscard___ ___constexpr20___ iterator _insert(iterator&& _left, iterator&& _right, R _val) noexcept(false)
 		{
 			if (_left.current_module() == _right.current_module())
 			{
@@ -2498,7 +2482,7 @@ namespace dt0
 			}
 		}
 
-		void _erase(iterator&& _position)
+		___constexpr20___ void _erase(iterator&& _position)
 		{
 			if (_position.current_module() == _core._front_module)
 			{
@@ -2699,7 +2683,7 @@ namespace dt0
 			}
 		}
 
-		void _compress()
+		___constexpr20___ void _compress()
 		{
 			if ((_core._front != _core._front_module->_begin) || (_core._back != (_core._back_module->_end - 1)))
 			{
@@ -3192,7 +3176,7 @@ namespace dt0
 			}
 		}
 
-		template <typename C> void _absorb(C _unit, bool _at_front) noexcept(false)
+		template <typename C> ___constexpr20___ void _absorb(C _unit, bool _at_front) noexcept(false)
 		{
 			try
 			{
@@ -3239,7 +3223,7 @@ namespace dt0
 		}
 
 	public:
-		void push_front(const_lvalue_reference val)
+		___constexpr20___ void push_front(const_lvalue_reference val)
 		{
 			try
 			{
@@ -3252,7 +3236,7 @@ namespace dt0
 			}
 		}
 
-		void push_front(rvalue_reference val)
+		___constexpr20___ void push_front(rvalue_reference val)
 		{
 			try
 			{
@@ -3265,7 +3249,7 @@ namespace dt0
 			}
 		}
 
-		void push_back(const_lvalue_reference val)
+		___constexpr20___ void push_back(const_lvalue_reference val)
 		{
 			try
 			{
@@ -3278,7 +3262,7 @@ namespace dt0
 			}
 		}
 
-		void push_back(rvalue_reference val)
+		___constexpr20___ void push_back(rvalue_reference val)
 		{
 			try
 			{
@@ -3291,7 +3275,7 @@ namespace dt0
 			}
 		}
 
-		___nodiscard___ iterator insert(iterator left, iterator right, const_lvalue_reference val)
+		___constexpr20___ iterator insert(iterator left, iterator right, const_lvalue_reference val)
 		{
 			try
 			{
@@ -3322,7 +3306,7 @@ namespace dt0
 			}
 		}
 
-		iterator insert(iterator left, iterator right, rvalue_reference val)
+		___constexpr20___ iterator insert(iterator left, iterator right, rvalue_reference val)
 		{
 			try
 			{
@@ -3354,7 +3338,7 @@ namespace dt0
 		}
 
 		template <typename... Args>
-		void emplace_front(Args&&... constructor_args)
+		___constexpr20___ void emplace_front(Args&&... constructor_args)
 		{
 			try
 			{
@@ -3368,7 +3352,7 @@ namespace dt0
 		}
 
 		template <typename... Args>
-		void emplace_back(Args&&... constructor_args)
+		___constexpr20___ void emplace_back(Args&&... constructor_args)
 		{
 			try
 			{
@@ -3382,7 +3366,7 @@ namespace dt0
 		}
 
 		template <typename... Args>
-		void emplace(iterator left, iterator right, Args&&... constructor_args)
+		___constexpr20___ void emplace(iterator left, iterator right, Args&&... constructor_args)
 		{
 			try
 			{
@@ -3401,22 +3385,24 @@ namespace dt0
 			}
 		}
 
-		void prepend_range(std::initializer_list<value_type>&& range)
+		___constexpr20___ void prepend_range(std::initializer_list<value_type>&& range)
 		{
-			try
+			for (auto _iterator = (range.end() - 1); _iterator != (range.begin() - 1); --_iterator)
 			{
-				for (auto _iterator = (range.end() - 1); _iterator != (range.begin() - 1); --_iterator)
+				try
+				{
 					this->_write_to_front<const_lvalue_reference>(*_iterator);
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 		}
 
 		template <typename range_type>
-		void prepend_range(range_type range)
+		___constexpr20___ void prepend_range(range_type range)
 		{
 			if (std::is_lvalue_reference_v<range_type>)
 			{
@@ -3465,22 +3451,24 @@ namespace dt0
 			}
 		}
 
-		void append_range(std::initializer_list<value_type>&& range)
+		___constexpr20___ void append_range(std::initializer_list<value_type>&& range)
 		{
-			try
+			for (auto _iterator = range.begin(); _iterator != range.end(); ++_iterator)
 			{
-				for (auto _iterator = range.begin(); _iterator != range.end(); ++_iterator)
+				try
+				{
 					this->_write_to_back<const_lvalue_reference>(*_iterator);
-			}
+				}
 
-			catch (cluster_error _error)
-			{
-				throw;
+				catch (cluster_error _error)
+				{
+					throw;
+				}
 			}
 		}
 
 		template <typename range_type>
-		void append_range(range_type range)
+		___constexpr20___ void append_range(range_type range)
 		{
 			if (std::is_lvalue_reference_v<range_type>)
 			{
@@ -3511,7 +3499,7 @@ namespace dt0
 			}
 		}
 
-		void pop_front()
+		___constexpr20___ void pop_front()
 		{
 			try
 			{
@@ -3524,7 +3512,7 @@ namespace dt0
 			}
 		}
 
-		void pop_back()
+		___constexpr20___ void pop_back()
 		{
 			try
 			{
@@ -3537,7 +3525,7 @@ namespace dt0
 			}
 		}
 
-		void erase(iterator pos)
+		___constexpr20___ void erase(iterator pos)
 		{
 			if ((pos == this->rend()) || (pos == this->end()))
 			{
@@ -3562,7 +3550,7 @@ namespace dt0
 			}
 		}
 
-		void clear()
+		___constexpr20___ void clear()
 		{
 			if (!this->empty())
 			{
@@ -3578,7 +3566,7 @@ namespace dt0
 			}
 		}
 
-		___nodiscard___ iterator find(const value_type val) const
+		___nodiscard___ ___constexpr20___ iterator find(const value_type val) const
 		{
 			bool _found = false;
 
@@ -3604,27 +3592,27 @@ namespace dt0
 			else return _iterator;
 		}
 
-		___nodiscard___ iterator begin() const
+		___nodiscard___ ___constexpr20___ iterator begin() const
 		{
 			return iterator(_core._front_module, _core._front);
 		}
 
-		___nodiscard___ iterator end() const
+		___nodiscard___ ___constexpr20___ iterator end() const
 		{
 			return iterator(_core._back_module, (_core._back + 1));
 		}
 
-		___nodiscard___ iterator rbegin() const
+		___nodiscard___ ___constexpr20___ iterator rbegin() const
 		{
 			return iterator(_core._back_module, _core._back);
 		}
 
-		___nodiscard___ iterator rend() const
+		___nodiscard___ ___constexpr20___ iterator rend() const
 		{
 			return iterator(_core._front_module, (_core._front - 1));
 		}
 
-		___nodiscard___ const size_type size() const
+		___nodiscard___ ___constexpr20___ const size_type size() const
 		{
 			size_type _counter = 0;
 
@@ -3673,7 +3661,7 @@ namespace dt0
 			return _size;
 		}
 
-		___nodiscard___ const size_type capacity() const
+		___nodiscard___ ___constexpr20___ const size_type capacity() const
 		{
 			size_type _counter = 0;
 
@@ -3700,27 +3688,27 @@ namespace dt0
 			return _capacity;
 		}
 
-		___nodiscard___ const_lvalue_reference front() const
+		___nodiscard___ ___constexpr20___ const_lvalue_reference front() const
 		{
 			return *_core._front;
 		}
 
-		___nodiscard___ const_lvalue_reference back() const
+		___nodiscard___ ___constexpr20___ const_lvalue_reference back() const
 		{
 			return *_core._back;
 		}
 
-		___nodiscard___ lvalue_reference front()
+		___nodiscard___ ___constexpr20___ lvalue_reference front()
 		{
 			return *_core._front;
 		}
 
-		___nodiscard___ lvalue_reference back()
+		___nodiscard___ ___constexpr20___ lvalue_reference back()
 		{
 			return *_core._back;
 		}
 
-		___nodiscard___ bool empty() const
+		___nodiscard___ ___constexpr20___ bool empty() const
 		{
 			if ((_core._front == nullptr) && (_core._back == nullptr))
 				return true;
@@ -3728,7 +3716,7 @@ namespace dt0
 			return false;
 		}
 
-		void shrink_to_fit()
+		___constexpr20___ void shrink_to_fit()
 		{
 			try
 			{
@@ -3741,7 +3729,7 @@ namespace dt0
 			}
 		}
 
-		void resize(const size_type new_size)
+		___constexpr20___ void resize(const size_type new_size)
 		{
 			try
 			{
@@ -3757,12 +3745,12 @@ namespace dt0
 			}
 		}
 
-		___nodiscard___ allocator_type get_allocator() const
+		___nodiscard___ ___constexpr20___ allocator_type get_allocator() const
 		{
 			return allocator_type();
 		}
 
-		void absorb_front(cluster_unit& other)
+		___constexpr20___ void absorb_front(cluster_unit& other)
 		{
 			try
 			{
@@ -3776,7 +3764,7 @@ namespace dt0
 			}
 		}
 
-		void absorb_front(cluster_unit&& other) noexcept(false)
+		___constexpr20___ void absorb_front(cluster_unit&& other) noexcept(false)
 		{
 			try
 			{
@@ -3789,7 +3777,7 @@ namespace dt0
 			}
 		}
 
-		void absorb_back(cluster_unit& other)
+		___constexpr20___ void absorb_back(cluster_unit& other)
 		{
 			try
 			{
@@ -3803,7 +3791,7 @@ namespace dt0
 			}
 		}
 
-		void absorb_back(cluster_unit&& other) noexcept(false)
+		___constexpr20___ void absorb_back(cluster_unit&& other) noexcept(false)
 		{
 			try
 			{
