@@ -17,7 +17,7 @@
 #include <initializer_list>
 
 #ifndef ___constexpr20___
-	#ifdef _WIN64
+	#ifdef _MSVC_LANG
 		#if _MSVC_LANG > 201703L
 			#define ___constexpr20___ constexpr
 		#else
@@ -33,7 +33,7 @@
 #endif
 
 #ifndef ___nodiscard___
-	#ifdef _WIN64
+	#ifdef _MSVC_LANG
 		#if _MSVC_LANG > 201402L
 			#define ___nodiscard___ [[nodiscard]]
 		#else
