@@ -1,5 +1,5 @@
 /*
- * dt0-cluster-unit - Segmented Double-Ended Chunked Container
+ * dt0-cluster-dt0-cluster-unit (cluster_unit.hpp) - Segmented Double-Ended Chunked Container
  * Copyright (C) 2026 Daniel Trifunoski
  *
  * This program is free software: you can redistribute it and/or modify
